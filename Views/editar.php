@@ -4,52 +4,52 @@ session_start();
 ob_start();
 
 /*Recebendo A ID pela url e instancianto para pegar valores do Database*/
-  require'./Helpers/Editar.php';
+require'./Helpers/Editar.php';
 
 
-  $value = new Editar();
-  $id_produto = $_GET['numproduto'] ??  NULL;
-  $value->id = $id_produto;
-  $infoProd = $value->listarUsuarioUnico();
+$value = new Editar();
+$id_produto = $_GET['numproduto'] ??  null;
+$value->id = $id_produto;
+$infoProd = $value->listarUsuarioUnico();
 
 
-  /*Recebendo alterações pelo Post*/
-  $formData = filter_input_array(INPUT_POST, FILTER_DEFAULT);
-  
-  /*Recebendo e instanciando valores para a Função UPDATE*/
-    if (!empty($formData['sendEdit'])) {
+/*Recebendo alterações pelo Post*/
+$formData = filter_input_array(INPUT_POST, FILTER_DEFAULT);
 
-      $edit = new Editar();
-      $edit->formData = $formData;
-      $valores = $edit->editarProduto();
-      
-    
-       
-      isset($_SESSION['msg']);
-      $msg = $_SESSION['msg'];
-      unset($_SESSION['msg']); 
+/*Recebendo e instanciando valores para a Função UPDATE*/
+if (!empty($formData['sendEdit'])) {
 
-  /*Recebendo A ID pela url e instancianto para pegar valores do Database*/
-    
-      $value = new Editar();
-      $id_produto = $_GET['numproduto'] ??  NULL;
-      $value->id = $id_produto;
-      $infoProd = $value->listarUsuarioUnico();
-      
-      
-     }
+    $edit = new Editar();
+    $edit->formData = $formData;
+    $valores = $edit->editarProduto();
+
+
+
+    isset($_SESSION['msg']);
+    $msg = $_SESSION['msg'];
+    unset($_SESSION['msg']);
+
+    /*Recebendo A ID pela url e instancianto para pegar valores do Database*/
+
+    $value = new Editar();
+    $id_produto = $_GET['numproduto'] ??  null;
+    $value->id = $id_produto;
+    $infoProd = $value->listarUsuarioUnico();
+
+
+}
 
 /*Recebendo e instanciando valores para a Função DELETAR*/
-    if(!empty($formData['sendDelete'])){
-      require'./Helpers/Deletar.php';
-      $delete = new Deletar();
-      $delete->formData = $formData;
-      $value = $delete->deletarProduto();
+if (!empty($formData['sendDelete'])) {
+    require'./Helpers/Deletar.php';
+    $delete = new Deletar();
+    $delete->formData = $formData;
+    $value = $delete->deletarProduto();
 
-      
-    }
 
-     
+}
+
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -72,10 +72,10 @@ ob_start();
 
     <div class="EditarProduto">
     <?php
-          if(!empty($msg)){
-            echo $msg;
-        }
-    ?>
+          if (!empty($msg)) {
+              echo $msg;
+          }
+?>
 
 <form class="row g-3" action="" method="POST">
     

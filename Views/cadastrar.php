@@ -2,12 +2,12 @@
 <?php
 //iniciando sessão
   session_start();
-  ob_start();
+ob_start();
 
 //Verificando msg de erro/sucesso da function delete
-  isset($_SESSION['msg']);
-  $msg = $_SESSION['msg'] ?? null;
-  unset($_SESSION['msg']); 
+isset($_SESSION['msg']);
+$msg = $_SESSION['msg'] ?? null;
+unset($_SESSION['msg']);
 
 
 ?>
@@ -31,24 +31,24 @@
 //Filtrando Form pelo input
   $formData = filter_input_array(INPUT_POST, FILTER_DEFAULT);
 
-  if (!empty($formData['addProduto'])) {
+if (!empty($formData['addProduto'])) {
 
-//Instanciando function de cadastro 
+    //Instanciando function de cadastro
     require'./Helpers/Create.php';
     $created = new Create();
     $created->formData = $formData;
     $value = $created->criar();
-  }
+}
 
 ?>
 <!--Formulario de Cadastro de Produtos-->
 <div class="CadProduto">
  <div class="cabecalhoCad"> <p>Cadastrar Produtos</p></div>    
  <?php
-      if(!empty($msg)){
+      if (!empty($msg)) {
           echo $msg;
       }
-  ?>
+?>
 <form class="row g-3" action="" method="post">
 
 <!--Input nome do produto-->

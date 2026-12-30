@@ -2,27 +2,27 @@
 require'./Helpers/Conn.php';
 class ListarProduto
 {
-  /* @infoProd object Onde armazena todas informações do produto*/
-  public object $infoProd;
+    /* @infoProd object Onde armazena todas informações do produto*/
+    public object $infoProd;
 
-  public int $inicio;
+    public int $inicio;
 
-/** FUNCTION SELECT funcção onde realizara o select  @return void*/
- public function List()
- {
-  //Instancciando a conexão com o DataBase
-    $conexao = new Conn();
-    $conn = $conexao->conectar();
+    /** FUNCTION SELECT funcção onde realizara o select  @return void*/
+    public function List()
+    {
+        //Instancciando a conexão com o DataBase
+        $conexao = new Conn();
+        $conn = $conexao->conectar();
 
-  //Executando SQL
-    $sql = "  SELECT * FROM `produto` ORDER BY `produto`.`nome_produto` ASC LIMIT {$this->inicio}, 10  ";
-    $resultquery = $conn->prepare($sql);
-    $resultquery->execute();
+        //Executando SQL
+        $sql = "  SELECT * FROM `produto` ORDER BY `produto`.`nome_produto` ASC LIMIT {$this->inicio}, 10  ";
+        $resultquery = $conn->prepare($sql);
+        $resultquery->execute();
 
-  //Laço de repição para executar mais de um protudo 
-    while ($row_produtos = $resultquery->fetch(PDO::FETCH_ASSOC)):
-            
-?>         
+        //Laço de repição para executar mais de um protudo
+        while ($row_produtos = $resultquery->fetch(PDO::FETCH_ASSOC)):
+
+            ?>         
 <!--EXECUTAR O HTML com os valores do array-->
   <tr>
       <th scope='row'>  <?php  echo $row_produtos['id_produto'];    ?></th>
@@ -38,26 +38,26 @@ class ListarProduto
         
             
 <?php
-  //Final do while
-    endwhile;
-    } 
+            //Final do while
+        endwhile;
+    }
 
 
     public function count()
     {
-    //Instancciando a conexão com o DataBase
-      $conexao = new Conn();
-      $conn = $conexao->conectar();
-    //Executando SQL
-      $sql = "SELECT COUNT(nome_produto) count FROM produto";
-      $resultquery = $conn->prepare($sql);
-      $resultquery->execute();
+        //Instancciando a conexão com o DataBase
+        $conexao = new Conn();
+        $conn = $conexao->conectar();
+        //Executando SQL
+        $sql = "SELECT COUNT(nome_produto) count FROM produto";
+        $resultquery = $conn->prepare($sql);
+        $resultquery->execute();
 
-    //retornando valor fora do array  
-      $retorno = $resultquery->fetch()["count"];
-    //Utilizando funcao CEIL para formartar o valor
-      $pag = ceil($retorno / 10);
-      return $pag;
+        //retornando valor fora do array
+        $retorno = $resultquery->fetch()["count"];
+        //Utilizando funcao CEIL para formartar o valor
+        $pag = ceil($retorno / 10);
+        return $pag;
 
     }
 }

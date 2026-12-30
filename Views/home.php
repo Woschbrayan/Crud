@@ -2,28 +2,28 @@
 <?php
 //iniciando sessão
   session_start();
-  ob_start();
+ob_start();
 
 //Declarando variaveis para executar a paginação
-  $pagina= 1;
-  $inicio = 1;
+$pagina = 1;
+$inicio = 1;
 
-  if(isset($_GET['pag'])){
+if (isset($_GET['pag'])) {
     $pagina = filter_input(INPUT_GET, "pag", FILTER_VALIDATE_INT);
     $inicio = ($pagina * 10) - 10;
-  }else{
+} else {
     $inicio = (1 * 10) - 10;
-  }
-   
-//Chamando a função de count para executar a paginação 
-    require'./Helpers/Listar.php';
-    $registro = new ListarProduto();
-    $count = $registro->count();
- 
+}
+
+//Chamando a função de count para executar a paginação
+require'./Helpers/Listar.php';
+$registro = new ListarProduto();
+$count = $registro->count();
+
 //Verificando msg de erro/sucesso da function delete
-    isset($_SESSION['msg']);
-    $msg = $_SESSION['msg'] ?? null;
-    unset($_SESSION['msg']); 
+isset($_SESSION['msg']);
+$msg = $_SESSION['msg'] ?? null;
+unset($_SESSION['msg']);
 
 ?>
 <html lang="en">
@@ -50,10 +50,10 @@
 
   </div>
   <?php
-          if(!empty($msg)){
-                 echo $msg;
+          if (!empty($msg)) {
+              echo $msg;
           }
-        ?>
+?>
 
   <!--Tabela de produtos-->        
 <div class="container ">
@@ -72,10 +72,10 @@
                 <th class="scope-col" scope="col">Editar</th>
             </tr>
   <?php
-//chamano função para listar produtos na tabela 
+//chamano função para listar produtos na tabela
   $produto = new ListarProduto();
-  $produto->inicio = $inicio;
-  $produtoselect = $produto->List();
+$produto->inicio = $inicio;
+$produtoselect = $produto->List();
 ?>
         </tbody>
     </table>
@@ -86,14 +86,14 @@
 <div class="paginacao">
 <a href="?pag=1">Primeira</a>
 
-  <?php if($pagina>1): ?>
-    <a href="?pag=<?=$pagina-1?>"><<</a> 
+  <?php if ($pagina > 1): ?>
+    <a href="?pag=<?=$pagina - 1?>"><<</a> 
   <?php endif; ?>
 
   <p style="border-style: solid;width: 4%;text-align: center;border-width: 1px;border-color: #007bff;color: #007bff;"><?=$pagina?></p>
 
-  <?php if($count>$pagina): ?>
-    <a href="?pag=<?=$pagina+1?>">>></a>
+  <?php if ($count > $pagina): ?>
+    <a href="?pag=<?=$pagina + 1?>">>></a>
   <?php endif;?>
     <a href="?pag=<?=$count ?>">ultima</a>
 </div>

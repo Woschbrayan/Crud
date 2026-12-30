@@ -1,31 +1,32 @@
 <?php
+
 require'./Helpers/Conn.php';
-Class Editar
+class Editar
 {
-/**@formData array recebe valores do fomr para editar o registro*/
+    /**@formData array recebe valores do fomr para editar o registro*/
     public array $formData;
 
-/** @id int recebe a id do produto*/
+    /** @id int recebe a id do produto*/
     public int $id;
 
-/**Function para listar apenas um unico usuario*/
-    
+    /**Function para listar apenas um unico usuario*/
+
     public function listarUsuarioUnico()
     {
-        
-       //intanciando conexão com o DataBase
-       
-            $conexao = new Conn();
-            $conn = $conexao->conectar();
-  
-        //Eexutando sql 
-            $sql = "SELECT * FROM produto WHERE id_produto = $this->id";
-            $resultquery = $conn->prepare($sql);
-            $resultquery->execute();
+
+        //intanciando conexão com o DataBase
+
+        $conexao = new Conn();
+        $conn = $conexao->conectar();
+
+        //Eexutando sql
+        $sql = "SELECT * FROM produto WHERE id_produto = $this->id";
+        $resultquery = $conn->prepare($sql);
+        $resultquery->execute();
 
         //Retornando valores em Array
-            $row_produtos = $resultquery->fetch(PDO::FETCH_ASSOC);
-            return $row_produtos;   
+        $row_produtos = $resultquery->fetch(PDO::FETCH_ASSOC);
+        return $row_produtos;
 
     }
 
@@ -34,12 +35,12 @@ Class Editar
     public function editarProduto()
     {
         //intanciando conexão com o DataBase
-            $conexao = new Conn();
-            $conn = $conexao->conectar();
+        $conexao = new Conn();
+        $conn = $conexao->conectar();
 
         //tentando executar o sql
-            try{
-                $sql = "UPDATE 
+        try {
+            $sql = "UPDATE 
                 produto
             SET
                 nome_produto= '{$this->formData['EditProduto']}',
@@ -50,18 +51,17 @@ Class Editar
                 detalhes_produto= '{$this->formData['EditDetalhes']}'
             WHERE 
                 id_produto  = {$this->formData['idProduto']}";
-        //Executando SQL
-                $resultquery = $conn->prepare($sql);
-                $resultquery->execute();
+            //Executando SQL
+            $resultquery = $conn->prepare($sql);
+            $resultquery->execute();
 
-        //Retornando msg de sessão
-        $_SESSION['msg'] = "<p style='color:green; margin-left: 30%;'>Alteração realizada com sucesso!</p>";
+            //Retornando msg de sessão
+            $_SESSION['msg'] = "<p style='color:green; margin-left: 30%;'>Alteração realizada com sucesso!</p>";
 
-            }catch(\Exception){
-        //se nã deu certo retorna msg de sessao de erro
+        } catch (\Exception) {
+            //se nã deu certo retorna msg de sessao de erro
             $_SESSION['msg'] = "<p style='color:red;'>Erro ao fazer Alteração!</p>";
-            }
-                
-    }
-} 
+        }
 
+    }
+}

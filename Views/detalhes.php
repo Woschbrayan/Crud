@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <?php
-//Instanciando function editar 
+//Instanciando function editar
    require'./Helpers/Editar.php';
-   $value = new Editar();
+$value = new Editar();
 
-//recebendo valores da url 
-   $id_produto = $_GET['numproduto'] ??  NULL;
-   $value->id = $id_produto;
-   $infoProd = $value->listarUsuarioUnico();
-   
-                      
+//recebendo valores da url
+$id_produto = $_GET['numproduto'] ??  null;
+$value->id = $id_produto;
+$infoProd = $value->listarUsuarioUnico();
+
+
 ?>
 
 <html lang="en">
