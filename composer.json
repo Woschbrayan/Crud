@@ -1,0 +1,29 @@
+{
+    "name": "woschbrayan/product-catalog",
+    "description": "Product catalog in plain PHP, with a normalized database.",
+    "type": "project",
+    "require": {
+        "php": "^8.3",
+        "ext-mbstring": "*",
+        "ext-pdo": "*"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.27",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.5"
+    },
+    "autoload": {
+        "psr-4": { "Catalog\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "Catalog\\Tests\\": "tests/" }
+    },
+    "scripts": {
+        "setup-database": "@php bin/setup.php",
+        "start": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php -S localhost:8000 -t public public/index.php"
+        ],
+        "check": ["pint --test", "phpstan analyse --no-progress", "phpunit"]
+    }
+}
