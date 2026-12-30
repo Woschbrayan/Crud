@@ -32,7 +32,7 @@ final class View
             extract($data, EXTR_SKIP);
             $e = self::text(...);
             ob_start();
-            require dirname(__DIR__) . "/views/$view.php";
+            require dirname(__DIR__) . "/templates/$view.php";
 
             return (string) ob_get_clean();
         })();

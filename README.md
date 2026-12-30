@@ -29,7 +29,7 @@ PHP 8.3+ and PDO, on SQLite or MySQL. There are no runtime dependencies. PHPUnit
 | `src/ProductInput.php` | Validates the form and reads prices |
 | `src/ProductRepository.php` | All the SQL |
 | `src/Database.php` | Connection, tables and the copy from the first version |
-| `views/` | HTML templates |
+| `templates/` | HTML templates |
 
 `Application` receives the request as arguments and returns a `Response`, so tests exercise whole requests without a web server.
 
